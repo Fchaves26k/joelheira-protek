@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROTEK – Joelheira Ortopédica</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --preto: #0a0a0a; --verde: #39d353; --laranja: #ff5c00; --branco: #f5f5f0; --cinza: #1a1a1a; }
+  body { font-family: 'Barlow', sans-serif; background: var(--preto); color: var(--branco); overflow-x: hidden; }
+  .ticker { background: var(--laranja); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-block; animation: ticker 18s linear infinite; font-weight: 700; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 6vw 60px; position: relative; background: radial-gradient(ellipse at 50% 40%, #1a2a1a 0%, var(--preto) 60%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2339d353' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .badge { display: inline-block; background: var(--verde); color: var(--preto); font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 22px; animation: pulse 2.5s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(57,211,83,0.4); } 50% { box-shadow: 0 0 0 12px rgba(57,211,83,0); } }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 7vw, 100px); line-height: 1; letter-spacing: 1px; margin-bottom: 12px; position: relative; z-index: 2; }
+  .hero h1 span { color: var(--verde); }
+  .hero .sub { font-size: 18px; font-weight: 500; color: rgba(245,245,240,0.65); margin-bottom: 28px; line-height: 1.5; position: relative; z-index: 2; }
+  .stars { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; font-size: 14px; color: rgba(245,245,240,0.8); justify-content: center; position: relative; z-index: 2; }
+  .stars .s { color: #ffc107; font-size: 18px; }
+  .price-block { margin-bottom: 30px; position: relative; z-index: 2; }
+  .price-de { font-size: 15px; color: rgba(245,245,240,0.45); text-decoration: line-through; margin-bottom: 2px; }
+  .price-por { font-family: 'Bebas Neue', sans-serif; font-size: 72px; color: var(--verde); line-height: 1; }
+  .price-parcelas { font-size: 14px; color: rgba(245,245,240,0.6); margin-top: 4px; }
+  .cta-btn { display: inline-block; background: var(--laranja); color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; padding: 20px 52px; border-radius: 4px; text-decoration: none; position: relative; overflow: hidden; transition: transform 0.18s, box-shadow 0.18s; cursor: pointer; border: none; box-shadow: 0 8px 40px rgba(255,92,0,0.35); z-index: 2; }
+  .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(255,92,0,0.5); }
+  .cta-btn::after { content: ''; position: absolute; top: 0; left: -75%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent); animation: shine 2.5s infinite; }
+  @keyframes shine { 0% { left: -75%; } 100% { left: 130%; } }
+  .urgencia { margin-top: 16px; font-size: 13px; color: rgba(245,245,240,0.55); display: flex; align-items: center; gap: 6px; justify-content: center; position: relative; z-index: 2; }
+  .urgencia span { color: var(--laranja); font-weight: 700; }
+  .social-proof { background: var(--cinza); padding: 28px 6vw; display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; border-top: 1px solid rgba(57,211,83,0.1); border-bottom: 1px solid rgba(57,211,83,0.1); }
+  .sp-item { text-align: center; }
+  .sp-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--verde); line-height: 1; }
+  .sp-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,245,240,0.5); margin-top: 4px; }
+  .section { padding: 80px 6vw; }
+  .section-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--verde); margin-bottom: 12px; text-align: center; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; margin-bottom: 48px; text-align: center; }
+  .section-title span { color: var(--verde); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .benefit-card { background: var(--cinza); border: 1px solid rgba(57,211,83,0.1); border-radius: 8px; padding: 36px 28px; transition: border-color 0.25s, transform 0.25s; }
+  .benefit-card:hover { border-color: var(--verde); transform: translateY(-6px); }
+  .benefit-icon { font-size: 38px; margin-bottom: 18px; display: block; }
+  .benefit-title { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--branco); margin-bottom: 8px; letter-spacing: 1px; }
+  .benefit-desc { font-size: 14px; color: rgba(245,245,240,0.6); line-height: 1.6; }
+  .reviews-section { background: var(--cinza); padding: 80px 6vw; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .review-card { background: var(--preto); border-radius: 8px; padding: 28px; border: 1px solid rgba(57,211,83,0.08); position: relative; }
+  .review-card .quote { font-size: 48px; font-family: 'Bebas Neue', sans-serif; color: var(--verde); opacity: 0.3; position: absolute; top: 12px; left: 20px; line-height: 1; }
+  .review-text { font-size: 14px; line-height: 1.7; color: rgba(245,245,240,0.8); margin-top: 24px; margin-bottom: 20px; }
+  .review-stars { color: #ffc107; font-size: 14px; margin-bottom: 12px; }
+  .review-author { font-weight: 700; font-size: 13px; color: var(--branco); }
+  .review-city { font-size: 12px; color: rgba(245,245,240,0.4); }
+  .offer-section { padding: 100px 6vw; background: radial-gradient(ellipse at 50% 0%, #1a2a1a 0%, var(--preto) 70%); text-align: center; }
+  .offer-box { max-width: 700px; margin: 0 auto; background: var(--cinza); border: 1px solid rgba(57,211,83,0.25); border-radius: 12px; padding: 60px 40px; position: relative; overflow: hidden; }
+  .offer-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--verde), var(--laranja)); }
+  .offer-tag { background: var(--laranja); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; padding: 6px 16px; border-radius: 2px; display: inline-block; margin-bottom: 24px; }
+  .offer-h { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1.1; margin-bottom: 16px; }
+  .offer-h span { color: var(--verde); }
+  .offer-bonus { background: rgba(57,211,83,0.08); border: 1px solid rgba(57,211,83,0.2); border-radius: 6px; padding: 16px 20px; margin: 24px 0; text-align: left; font-size: 14px; line-height: 1.7; color: rgba(245,245,240,0.8); }
+  .offer-bonus strong { color: var(--verde); }
+  .offer-price-big { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--verde); line-height: 1; margin: 20px 0 8px; }
+  .offer-parcelas { font-size: 16px; color: rgba(245,245,240,0.5); margin-bottom: 36px; }
+  .cta-btn-big { display: inline-block; background: var(--laranja); color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; padding: 24px 80px; border-radius: 6px; text-decoration: none; cursor: pointer; border: none; box-shadow: 0 12px 60px rgba(255,92,0,0.4); transition: transform 0.18s, box-shadow 0.18s; position: relative; overflow: hidden; }
+  .cta-btn-big:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 20px 70px rgba(255,92,0,0.55); }
+  .cta-btn-big::after { content: ''; position: absolute; top: 0; left: -75%; width: 60%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent); animation: shine 2.5s infinite; }
+  .garantia { margin-top: 24px; font-size: 13px; color: rgba(245,245,240,0.45); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .contador { display: flex; gap: 12px; justify-content: center; margin: 20px 0 28px; }
+  .cnt-unit { text-align: center; background: rgba(255,92,0,0.12); border: 1px solid rgba(255,92,0,0.3); border-radius: 6px; padding: 10px 18px; }
+  .cnt-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--laranja); line-height: 1; display: block; }
+  .cnt-lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,245,240,0.4); }
+  footer { background: #050505; padding: 32px 6vw; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); font-size: 12px; color: rgba(245,245,240,0.25); line-height: 1.8; }
+  @media (max-width: 768px) { .benefits-grid, .reviews-grid { grid-template-columns: 1fr; } .social-proof { gap: 32px; } .offer-box { padding: 40px 24px; } .cta-btn-big { padding: 20px 40px; font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="ticker">
+  <div class="ticker-inner">
+    ⚡ OFERTA ESPECIAL POR TEMPO LIMITADO &nbsp;&nbsp;•&nbsp;&nbsp; PROTEJA SEUS JOELHOS COM PROTEK &nbsp;&nbsp;•&nbsp;&nbsp; FRETE GRÁTIS PARA TODO BRASIL &nbsp;&nbsp;•&nbsp;&nbsp; COMPRE 1 LEVE 2 SÓ HOJE &nbsp;&nbsp;•&nbsp;&nbsp; ⚡ OFERTA ESPECIAL POR TEMPO LIMITADO &nbsp;&nbsp;•&nbsp;&nbsp; PROTEJA SEUS JOELHOS COM PROTEK &nbsp;&nbsp;•&nbsp;&nbsp; FRETE GRÁTIS PARA TODO BRASIL &nbsp;&nbsp;•&nbsp;&nbsp; COMPRE 1 LEVE 2 SÓ HOJE &nbsp;&nbsp;•&nbsp;&nbsp;
+  </div>
+</div>
+<section class="hero">
+  <div class="badge">🔥 Últimas Unidades Disponíveis</div>
+  <h1>Recupere a<br><span>Liberdade</span><br>de Andar<br>Sem Dor</h1>
+  <p class="sub">Em apenas 7 dias com a Joelheira<br>Ortopédica de Compressão PROTEK</p>
+  <div class="stars"><span class="s">★★★★★</span><strong>4.9/5</strong> &nbsp;—&nbsp; Aprovada por mais de 2.354 clientes</div>
+  <div class="price-block">
+    <div class="price-de">De R$ 359,80</div>
+    <div class="price-por">R$ 179,90</div>
+    <div class="price-parcelas">ou 6x de R$ 29,98 sem juros</div>
+  </div>
+  <a href="https://pay.kaiross.com.br/7glts7H64TD4" class="cta-btn">QUERO MEU PAR AGORA →</a>
+  <div class="urgencia">🔒 Pagamento 100% seguro &nbsp;|&nbsp; <span>Frete grátis</span> para todo Brasil</div>
+</section>
+<div class="social-proof">
+  <div class="sp-item"><div class="sp-num">2.354+</div><div class="sp-label">Clientes satisfeitos</div></div>
+  <div class="sp-item"><div class="sp-num">4.9/5</div><div class="sp-label">Avaliação média</div></div>
+  <div class="sp-item"><div class="sp-num">7 dias</div><div class="sp-label">Para sentir alívio</div></div>
+  <div class="sp-item"><div class="sp-num">100%</div><div class="sp-label">Frete grátis</div></div>
+</div>
+<section class="section">
+  <div class="section-label">Por que PROTEK?</div>
+  <div class="section-title">Tecnologia que<br><span>elimina a dor</span></div>
+  <div class="benefits-grid">
+    <div class="benefit-card"><span class="benefit-icon">🦴</span><div class="benefit-title">Suporte Ortopédico</div><p class="benefit-desc">Compressão graduada que estabiliza a articulação, reduzindo a pressão sobre a cartilagem e aliviando dores crônicas e agudas.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">🏃</span><div class="benefit-title">Movimento Livre</div><p class="benefit-desc">Design anatômico que acompanha cada movimento sem limitar sua mobilidade. Use no dia a dia, na academia ou em casa.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">🌡️</span><div class="benefit-title">Tecido Respirável</div><p class="benefit-desc">Material de alta tecnologia que regula a temperatura, evita o suor excessivo e pode ser usado por horas com total conforto.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">⚡</span><div class="benefit-title">Alívio Imediato</div><p class="benefit-desc">Sinta a diferença nos primeiros minutos de uso. A compressão correta ativa a circulação e reduz a inflamação rapidamente.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">🎯</span><div class="benefit-title">Tamanho Universal</div><p class="benefit-desc">Ajuste perfeito para qualquer biotipo. As faixas elásticas garantem o encaixe ideal sem apertar nem escorregar.</p></div>
+    <div class="benefit-card"><span class="benefit-icon">💪</span><div class="benefit-title">Durabilidade Premium</div><p class="benefit-desc">Fabricado com materiais de primeira linha que mantêm a elasticidade e a eficiência mesmo após centenas de lavagens.</p></div>
+  </div>
+</section>
+<section class="reviews-section">
+  <div class="section-label">Quem já usou aprovou</div>
+  <div class="section-title">O que nossos clientes<br><span>estão dizendo</span></div>
+  <div class="reviews-grid">
+    <div class="review-card"><div class="quote">"</div><div class="review-stars">★★★★★</div><p class="review-text">Sofria com dor no joelho há anos. Em 3 dias usando a PROTEK já sentia a diferença. Minha qualidade de vida melhorou muito!</p><div class="review-author">Maria Aparecida S.</div><div class="review-city">São Paulo, SP</div></div>
+    <div class="review-card"><div class="quote">"</div><div class="review-stars">★★★★★</div><p class="review-text">Comprei o par e minha esposa também usou. Os dois ficamos impressionados com o resultado. Vale cada centavo!</p><div class="review-author">Carlos Eduardo M.</div><div class="review-city">Belo Horizonte, MG</div></div>
+    <div class="review-card"><div class="quote">"</div><div class="review-stars">★★★★★</div><p class="review-text">Minha médica recomendou usar joelheira e achei essa. Chegou rápido, encaixe perfeito e a dor diminuiu bastante na primeira semana.</p><div class="review-author">Rosana T.</div><div class="review-city">Curitiba, PR</div></div>
+  </div>
+</section>
+<section class="offer-section" id="oferta">
+  <div class="offer-box">
+    <div class="offer-tag">⏰ Oferta por tempo limitado</div>
+    <div class="offer-h">Garanta seu <span>PAR</span><br>com desconto especial</div>
+    <div class="contador">
+      <div class="cnt-unit"><span class="cnt-num" id="horas">00</span><span class="cnt-lbl">Horas</span></div>
+      <div class="cnt-unit"><span class="cnt-num" id="minutos">23</span><span class="cnt-lbl">Min</span></div>
+      <div class="cnt-unit"><span class="cnt-num" id="segundos">59</span><span class="cnt-lbl">Seg</span></div>
+    </div>
+    <div class="offer-bonus">
+      ✅ <strong>COMPRE 1, LEVE 2</strong> — Leve o 2º par de graça hoje!<br>
+      🚚 <strong>FRETE GRÁTIS</strong> para todo o Brasil<br>
+      🔒 <strong>PAGAMENTO SEGURO</strong> — Pix, cartão ou boleto<br>
+      📦 <strong>ENTREGA EXPRESSA</strong> — Prazo de 7 a 14 dias úteis
+    </div>
+    <div class="offer-price-big">R$ 179,90</div>
+    <div class="offer-parcelas">ou 6x de R$ 29,98 sem juros no cartão</div>
+    <a href="https://pay.kaiross.com.br/7glts7H64TD4" class="cta-btn-big">COMPRAR AGORA →</a>
+    <div class="garantia">🛡️ Compra 100% segura &nbsp;|&nbsp; Satisfação garantida</div>
+  </div>
+</section>
+<footer>
+  <p>© 2025 PROTEK – Todos os direitos reservados</p>
+  <p style="margin-top:8px">Este produto não substitui acompanhamento médico. Em caso de lesões graves, consulte um profissional de saúde.</p>
+</footer>
+<script>
+  let totalSeconds = 23 * 60 + 59;
+  function updateCont() {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('horas').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutos').textContent = String(m).padStart(2,'0');
+    document.getElementById('segundos').textContent = String(s).padStart(2,'0');
+    if (totalSeconds > 0) totalSeconds--;
+  }
+  updateCont();
+  setInterval(updateCont, 1000);
+</script>
+</body>
+</html>
